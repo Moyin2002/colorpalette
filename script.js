@@ -1,5 +1,6 @@
 const generateBtn = document.getElementById("generate-btn")
 const paletteContainer = document.querySelector(".palette-container")
+// const copyBtn = document.querySelector(".copy-btn")
 
 generateBtn.addEventListener("click", generatePalette)
 
@@ -7,23 +8,27 @@ paletteContainer.addEventListener("click", function (e) {
   if (e.target.classList.contains("copy-btn")) {
     const hexValue = e.target.previousElementSibling.textContent
 
-    navigator.clipboard.writeText(hexValue).then(() => showCopySuccess())
+    navigator.clipboard.writeText(hexValue).then(() => showCopySuccess(e.target))
+      .catch((err) => console.log(err))
+  } else if (e.target.classList.contains("color")) {
+    const hexValue = e.target.nextElementSibling.querySelector(".hexValue").textContent;
+
+    navigator.clipboard.writeText(hexValue).then(() => showCopySuccess(e.target.nextElementSibling.querySelector(".copy-btn")))
       .catch((err) => console.log(err))
   }
 })
 
-function showCopySuccess() {
-  copyBtn.classList.remove("far", "fa-copy")
-  copyBtn.classList.add("fas", "fa-check")
-
-  copyBtn.style.color = "#48bb78"
+function showCopySuccess(element) {
+  element.classList.remove("far", "fa-copy")
+  element.classList.add("fas", "fa-check")
+  element.style.color = "#48bb78"
 
   setTimeout(() => {
-    copyBtn.classList.remove("far", "fa-copy")
-    copyBtn.classList.remove("fas", "fa-check")
-    copyBtn.style.color = ""
+    element.classList.remove("fas", "fa-copy")
+    element.classList.add("far", "fa-check")
+    element.style.color = ""
 
-  },1500)
+  }, 1500)
 }
 
 function generatePalette() {
@@ -51,11 +56,11 @@ function updatePaletteDisplay(colors) {
 
 
   colorBoxes.forEach((box, Index) => {
-    const color = colors[index]
+    const color = colors[Index]
     const colorDiv = box.querySelector(".color")
     const hexValue = box.querySelector(".hex-value")
 
-    colorDiv.computedStyleMap.backgroundColor = color;
+    colorDiv.style.backgroundColor = color;
     hexValue.textContent = color;
 
   })
